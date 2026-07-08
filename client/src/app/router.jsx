@@ -15,110 +15,157 @@ import VerifyEmailPage from '../features/auth/pages/VerifyEmailPage/VerifyEmailP
 import ProtectedRoute from '../features/auth/routes/ProtectedRoute.jsx';
 import GuestRoute from '../features/auth/routes/GuestRoute.jsx';
 import RoleGuard from '../features/auth/routes/RoleGuard.jsx';
+import MainLayout from '../layouts/MainLayout/MainLayout.jsx';
+import AuthLayout from '../layouts/AuthLayout/AuthLayout.jsx';
+import DashboardLayout from '../layouts/DashboardLayout/DashboardLayout.jsx';
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Home />,
+    element: (
+      <MainLayout>
+        <Home />
+      </MainLayout>
+    ),
     errorElement: <NotFound />,
   },
   {
     path: '/auth/login',
     element: (
-      <GuestRoute>
-        <LoginPage />
-      </GuestRoute>
+      <AuthLayout>
+        <GuestRoute>
+          <LoginPage />
+        </GuestRoute>
+      </AuthLayout>
     ),
   },
   {
     path: '/auth/register',
     element: (
-      <GuestRoute>
-        <RegisterPage />
-      </GuestRoute>
+      <AuthLayout>
+        <GuestRoute>
+          <RegisterPage />
+        </GuestRoute>
+      </AuthLayout>
     ),
   },
   {
     path: '/auth/forgot-password',
     element: (
-      <GuestRoute>
-        <ForgotPasswordPage />
-      </GuestRoute>
+      <AuthLayout>
+        <GuestRoute>
+          <ForgotPasswordPage />
+        </GuestRoute>
+      </AuthLayout>
     ),
   },
   {
     path: '/auth/reset-password',
     element: (
-      <GuestRoute>
-        <ResetPasswordPage />
-      </GuestRoute>
+      <AuthLayout>
+        <GuestRoute>
+          <ResetPasswordPage />
+        </GuestRoute>
+      </AuthLayout>
     ),
   },
   {
     path: '/auth/verify-email',
     element: (
-      <GuestRoute>
-        <VerifyEmailPage />
-      </GuestRoute>
+      <AuthLayout>
+        <GuestRoute>
+          <VerifyEmailPage />
+        </GuestRoute>
+      </AuthLayout>
     ),
   },
   {
     path: '/properties',
-    element: <PropertiesPage />,
+    element: (
+      <MainLayout>
+        <PropertiesPage />
+      </MainLayout>
+    ),
   },
   {
     path: '/properties/:id',
-    element: <PropertyDetailsPage />,
+    element: (
+      <MainLayout>
+        <PropertyDetailsPage />
+      </MainLayout>
+    ),
   },
   {
     path: '/properties/new',
     element: (
-      <ProtectedRoute>
-        <NewPropertyPage />
-      </ProtectedRoute>
+      <MainLayout>
+        <ProtectedRoute>
+          <NewPropertyPage />
+        </ProtectedRoute>
+      </MainLayout>
     ),
   },
   {
     path: '/dashboard',
     element: (
-      <ProtectedRoute>
-        <Dashboard />
-      </ProtectedRoute>
+      <MainLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <Dashboard />
+          </DashboardLayout>
+        </ProtectedRoute>
+      </MainLayout>
     ),
   },
   {
     path: '/admin',
     element: (
-      <ProtectedRoute>
-        <RoleGuard allowedRoles={['ADMIN']}>
-          <Dashboard />
-        </RoleGuard>
-      </ProtectedRoute>
+      <MainLayout>
+        <ProtectedRoute>
+          <RoleGuard allowedRoles={['ADMIN']}>
+            <DashboardLayout>
+              <Dashboard />
+            </DashboardLayout>
+          </RoleGuard>
+        </ProtectedRoute>
+      </MainLayout>
     ),
   },
   {
     path: '/seller',
     element: (
-      <ProtectedRoute>
-        <RoleGuard allowedRoles={['SELLER']}>
-          <Dashboard />
-        </RoleGuard>
-      </ProtectedRoute>
+      <MainLayout>
+        <ProtectedRoute>
+          <RoleGuard allowedRoles={['SELLER']}>
+            <DashboardLayout>
+              <Dashboard />
+            </DashboardLayout>
+          </RoleGuard>
+        </ProtectedRoute>
+      </MainLayout>
     ),
   },
   {
     path: '/agent',
     element: (
-      <ProtectedRoute>
-        <RoleGuard allowedRoles={['AGENT']}>
-          <Dashboard />
-        </RoleGuard>
-      </ProtectedRoute>
+      <MainLayout>
+        <ProtectedRoute>
+          <RoleGuard allowedRoles={['AGENT']}>
+            <DashboardLayout>
+              <Dashboard />
+            </DashboardLayout>
+          </RoleGuard>
+        </ProtectedRoute>
+      </MainLayout>
     ),
   },
   {
     path: '/unauthorized',
-    element: <Unauthorized />,
+    element: (
+      <MainLayout>
+        <Unauthorized />
+      </MainLayout>
+    ),
   },
   {
     path: '*',
