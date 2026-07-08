@@ -23,3 +23,12 @@ export const profileValidators = [
 	body('phone').optional().isString(),
 ];
 
+export const forgotPasswordValidators = [
+	body('email').isEmail().withMessage('Valid email is required.'),
+];
+
+export const resetPasswordValidators = [
+	body('token').notEmpty().withMessage('Token is required.'),
+	body('password').isLength({ min: 8 }).withMessage('Password must be at least 8 characters.'),
+];
+

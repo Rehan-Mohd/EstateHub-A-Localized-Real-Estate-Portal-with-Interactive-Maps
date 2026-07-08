@@ -4,6 +4,7 @@ import RefreshToken from '../models/refreshToken.model.js';
 import { env } from '../../../config/env.js';
 import { ApiError } from '../../../shared/utils/ApiError.js';
 import { HTTP_STATUS } from '../../../shared/constants/index.js';
+import crypto from 'crypto';
 
 const signToken = (payload, secret, expiresIn) => jwt.sign(payload, secret, { expiresIn });
 
@@ -118,6 +119,56 @@ export const authService = {
     forbidden.forEach((f) => delete updates[f]);
     const updated = await User.findByIdAndUpdate(userId, updates, { new: true }).select('-password');
     return updated;
+  },
+  async forgotPassword(email) {
+    const user = await User.findOne({ email });
+    if (!user) throw new ApiError(HTTP_STATUS.NOT_FOUND, 'User not found.');
+
+    const token = crypto.randomBytes(32).toString('hex');
+    const hashed = crypto.createHash('sha256').update(token).digest('hex');
+    user.passwordResetToken = hashed;
+    user.passwordResetExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 minutes
+    await user.save();
+    return token;
+  },
+
+  async resetPassword(token, newPassword) {
+    const hashed = crypto.createHash('sha256').update(token).digest('hex');
+    const user = await User.findOne({ passwordResetToken: hashed, passwordResetExpires: { $gt: new Date() } }).select('+password');
+    if (!user) throw new ApiError(HTTP_STATUS.BAD_REQUEST, 'Invalid or expired reset token.');
+
+    user.password = newPassword;
+    user.passwordResetToken = undefined;
+    user.passwordResetExpires = undefined;
+    await user.save();
+
+    // revoke all refresh tokens for this user
+    await RefreshToken.updateMany({ user: user._id, revoked: false }, { revoked: true });
+    return true;
+  },
+
+  async sendVerification(userId) {
+    const user = await User.findById(userId);
+    if (!user) throw new ApiError(HTTP_STATUS.NOT_FOUND, 'User not found.');
+
+    const token = crypto.randomBytes(32).toString('hex');
+    const hashed = crypto.createHash('sha256').update(token).digest('hex');
+    user.emailVerificationToken = hashed;
+    user.emailVerificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+    await user.save();
+    return token;
+  },
+
+  async verifyEmail(token) {
+    const hashed = crypto.createHash('sha256').update(token).digest('hex');
+    const user = await User.findOne({ emailVerificationToken: hashed, emailVerificationExpires: { $gt: new Date() } });
+    if (!user) throw new ApiError(HTTP_STATUS.BAD_REQUEST, 'Invalid or expired verification token.');
+
+    user.emailVerified = true;
+    user.emailVerificationToken = undefined;
+    user.emailVerificationExpires = undefined;
+    await user.save();
+    return true;
   },
 };
  
