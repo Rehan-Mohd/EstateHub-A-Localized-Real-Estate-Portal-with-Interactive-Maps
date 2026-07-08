@@ -11,7 +11,12 @@
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.2",
+    "@tanstack/react-query": "latest",
     "lucide-react": "latest",
+    "axios": "latest",
+    "react-hook-form": "latest",
+    "@hookform/resolvers": "latest",
+    "zod": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-redux": "^9.3.0",
