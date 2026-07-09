@@ -9,19 +9,20 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "latest",
     "@reduxjs/toolkit": "^2.12.0",
     "@tailwindcss/vite": "^4.3.2",
     "@tanstack/react-query": "latest",
-    "lucide-react": "latest",
     "axios": "latest",
-    "react-hook-form": "latest",
-    "@hookform/resolvers": "latest",
-    "zod": "latest",
+    "leaflet": "^1.9.4",
+    "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "react-hook-form": "latest",
     "react-redux": "^9.3.0",
     "react-router-dom": "latest",
-    "tailwindcss": "^4.3.2"
+    "tailwindcss": "^4.3.2",
+    "zod": "latest"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "latest",

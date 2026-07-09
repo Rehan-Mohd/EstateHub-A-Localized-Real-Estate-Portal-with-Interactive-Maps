@@ -1,12 +1,15 @@
 import { createBrowserRouter } from 'react-router-dom';
 
 import Home from '../pages/Home/Home.jsx';
+import About from '../pages/About/About.jsx';
+import Contact from '../pages/Contact/Contact.jsx';
 import NotFound from '../pages/NotFound/NotFound.jsx';
 import Unauthorized from '../pages/Unauthorized/Unauthorized.jsx';
 import Dashboard from '../pages/Dashboard/Dashboard.jsx';
 import PropertiesPage from '../pages/Properties/PropertiesPage.jsx';
 import PropertyDetailsPage from '../pages/Properties/PropertyDetailsPage.jsx';
 import NewPropertyPage from '../pages/Properties/NewPropertyPage.jsx';
+import FavoritesPage from '../pages/Favorites/FavoritesPage.jsx';
 import LoginPage from '../features/auth/pages/LoginPage/LoginPage.jsx';
 import RegisterPage from '../features/auth/pages/RegisterPage/RegisterPage.jsx';
 import ForgotPasswordPage from '../features/auth/pages/ForgotPasswordPage/ForgotPasswordPage.jsx';
@@ -80,6 +83,22 @@ export const router = createBrowserRouter([
     ),
   },
   {
+    path: '/about',
+    element: (
+      <MainLayout>
+        <About />
+      </MainLayout>
+    ),
+  },
+  {
+    path: '/contact',
+    element: (
+      <MainLayout>
+        <Contact />
+      </MainLayout>
+    ),
+  },
+  {
     path: '/properties',
     element: (
       <MainLayout>
@@ -113,6 +132,16 @@ export const router = createBrowserRouter([
           <DashboardLayout>
             <Dashboard />
           </DashboardLayout>
+        </ProtectedRoute>
+      </MainLayout>
+    ),
+  },
+  {
+    path: '/favorites',
+    element: (
+      <MainLayout>
+        <ProtectedRoute>
+          <FavoritesPage />
         </ProtectedRoute>
       </MainLayout>
     ),

@@ -15,7 +15,11 @@ export const propertiesController = {
 
   async create(req, res, next) {
     try {
-      const property = await propertiesService.create(req.body, req.user?.id);
+      const propertyData = {
+        ...req.body,
+        images: req.files || [],
+      };
+      const property = await propertiesService.create(propertyData, req.user?.id);
       const response = new ApiResponse(HTTP_STATUS.CREATED, 'Property created.', property);
       return res.status(response.statusCode).json(response);
     } catch (error) {
@@ -35,7 +39,11 @@ export const propertiesController = {
 
   async update(req, res, next) {
     try {
-      const property = await propertiesService.update(req.params.id, req.body);
+      const propertyData = {
+        ...req.body,
+        images: req.files || [],
+      };
+      const property = await propertiesService.update(req.params.id, propertyData);
       const response = new ApiResponse(HTTP_STATUS.OK, 'Property updated.', property);
       return res.status(response.statusCode).json(response);
     } catch (error) {
